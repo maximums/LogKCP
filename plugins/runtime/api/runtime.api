@@ -1,3 +1,6 @@
 public abstract interface annotation class com/maximums/annotations/LogKCP : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class com/maximums/annotations/LogKCPObject : java/lang/annotation/Annotation {
+}
+

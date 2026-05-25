@@ -6,6 +6,7 @@ public final class com/maximums/FileMessageCollector : org/jetbrains/kotlin/cli/
 }
 
 public final class com/maximums/LogKCPCommandLineProcessor : org/jetbrains/kotlin/compiler/plugin/CommandLineProcessor {
+	public static final field CALL_GRAPH_FILE Ljava/lang/String;
 	public static final field Companion Lcom/maximums/LogKCPCommandLineProcessor$Companion;
 	public static final field IR_DUMP_FILE Ljava/lang/String;
 	public fun <init> ()V
@@ -19,6 +20,7 @@ public final class com/maximums/LogKCPCommandLineProcessor : org/jetbrains/kotli
 }
 
 public final class com/maximums/LogKCPCommandLineProcessor$Companion {
+	public final fun getCALL_GRAPH_FILE_PATH_KEY ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
 	public final fun getIR_DUMP_FILE_PATH_KEY ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
 }
 
@@ -45,15 +47,32 @@ public final class com/maximums/fir/LogKCPObjectGenerator : org/jetbrains/kotlin
 	public fun registerPredicates (Lorg/jetbrains/kotlin/fir/extensions/FirDeclarationPredicateRegistrar;)V
 }
 
+public final class com/maximums/ir/ComposableCallGraphBuilder {
+	public static final field Companion Lcom/maximums/ir/ComposableCallGraphBuilder$Companion;
+	public fun <init> ()V
+	public final fun build (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;)Ljava/util/Map;
+}
+
+public final class com/maximums/ir/ComposableCallGraphBuilder$Companion {
+	public final fun getCOMPOSABLE_FQ_NAME ()Lorg/jetbrains/kotlin/name/FqName;
+}
+
+public final class com/maximums/ir/ComposableCallGraphPrinter {
+	public static final field INSTANCE Lcom/maximums/ir/ComposableCallGraphPrinter;
+	public final fun toDot (Ljava/util/Map;)Ljava/lang/String;
+	public final fun toText (Ljava/util/Map;)Ljava/lang/String;
+}
+
 public final class com/maximums/ir/LogKCPIrGenerationExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
-	public fun <init> (Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public fun <init> (Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
 	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
 	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
 }
 
 public final class com/maximums/ir/LogKCPTransformer : org/jetbrains/kotlin/ir/visitors/IrElementTransformerVoid {
-	public fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
 	public fun visitFunction (Lorg/jetbrains/kotlin/ir/declarations/IrFunction;)Lorg/jetbrains/kotlin/ir/IrStatement;
 }
 

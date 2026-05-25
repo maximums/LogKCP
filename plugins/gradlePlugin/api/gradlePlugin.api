@@ -1,5 +1,6 @@
 public abstract class com/maximums/LogKCPExtension {
 	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
+	public final fun getComposableCallGraphFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public final fun getIrDumpFile ()Lorg/gradle/api/file/RegularFileProperty;
 }
 

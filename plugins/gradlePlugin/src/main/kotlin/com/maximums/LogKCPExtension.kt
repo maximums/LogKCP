@@ -12,4 +12,8 @@ abstract class LogKCPExtension @Inject constructor(
     val irDumpFile: RegularFileProperty = objectFactory.fileProperty().convention(
         projectLayout.buildDirectory.file("logkcp/irDump.txt")
     )
+
+    val composableCallGraphFile: RegularFileProperty = objectFactory.fileProperty().convention(
+        projectLayout.buildDirectory.file("logkcp/composableCallGraph.dot")
+    )
 }

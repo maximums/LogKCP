@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.build.config)
     alias(libs.plugins.kotlin.binary.compatibility.validator)
+    `maven-publish`
 }
 
 group = "com.maximums.logkcp"
@@ -33,4 +34,12 @@ buildConfig {
 
     packageName = "com.maximums"
     buildConfigField(type = "String", name = "KOTLIN_PLUGIN_ID", value = "\"${libs.plugins.logkcp.get().pluginId}\"")
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
 }

@@ -14,12 +14,18 @@ class PluginComponentRegistrar : CompilerPluginRegistrar() {
         get() = true
 
     override fun ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
-        configuration.get(LogKCPCommandLineProcessor.IR_DUMP_FILE_PATH_KEY)?.let { file ->
+        configuration.get(LogKCPCommandLineProcessor.IR_DUMP_FILE_PATH_KEY)?.let { dumpFile ->
             val messageCollector = configuration.get(CommonConfigurationKeys.MESSAGE_COLLECTOR_KEY, MessageCollector.NONE)
-            val fileMsgCollector = FileMessageCollector(filePath = file, delegate = messageCollector)
+            val callGraphFile = configuration.get(LogKCPCommandLineProcessor.CALL_GRAPH_FILE_PATH_KEY)
 
             FirExtensionRegistrarAdapter.registerExtension(extension = LogKCPExtensionRegistrar())
-            IrGenerationExtension.registerExtension(extension = LogKCPIrGenerationExtension(messageCollector = fileMsgCollector))
+            IrGenerationExtension.registerExtension(
+                extension = LogKCPIrGenerationExtension(
+                    messageCollector = messageCollector,
+                    callGraphFilePath = callGraphFile,
+                    irDumpFilePath = dumpFile
+                )
+            )
         }
     }
 }

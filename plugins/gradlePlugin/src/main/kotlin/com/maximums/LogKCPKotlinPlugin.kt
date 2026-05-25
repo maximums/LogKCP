@@ -23,12 +23,17 @@ class LogKCPKotlinPlugin : KotlinCompilerPluginSupportPlugin {
     ): Provider<List<SubpluginOption>> = with(kotlinCompilation.target) {
         val ext = project.extensions.getByType(LogKCPExtension::class)
         val filePath = ext.irDumpFile.asFile.map { it.absolutePath }
+        val callGraphPath = ext.composableCallGraphFile.asFile.map { it.absolutePath }
 
         project.provider {
             listOf(
                 SubpluginOption(
                     key = "dumpFile",
                     lazyValue = lazy { filePath.get() }
+                ),
+                SubpluginOption(
+                    key = "callGraphFile",
+                    lazyValue = lazy { callGraphPath.get() }
                 )
             )
         }
